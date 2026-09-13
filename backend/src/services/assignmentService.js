@@ -26,6 +26,11 @@ export const getAssignmentsByCourse = async (courseId, user) => {
     }
 
     return await prisma.assignment.findMany({
-        where: { course_id: parseInt(courseId) }
+        where: { course_id: parseInt(courseId) },
+        include: {
+            submissions: user.role === 'STUDENT' ? {
+                where: { student_id: user.id }
+            } : false
+        }
     });
 };

@@ -84,6 +84,16 @@ const assignmentSlice = createSlice({
             })
             .addCase(fetchSubmissions.fulfilled, (state, action) => {
                 state.submissionsMap[action.payload.assignmentId] = action.payload.submissions;
+            })
+            .addCase(submitAssignment.fulfilled, (state, action) => {
+                const submitted = action.payload;
+                const assignment = state.list.find(a => a.id === submitted.assignment_id);
+                if (assignment) {
+                    if (!assignment.submissions) {
+                        assignment.submissions = [];
+                    }
+                    assignment.submissions.push(submitted);
+                }
             });
     },
 });

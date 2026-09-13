@@ -122,9 +122,13 @@ const CourseDetail = () => {
 
                             {role === 'STUDENT' && isEnrolled && (
                                 <div className={styles.studentActions}>
-                                    <Button onClick={() => setSelectedAssignmentId(assignment.id)}>
-                                        Submit Work
-                                    </Button>
+                                    {assignment.submissions && assignment.submissions.length > 0 ? (
+                                        <span style={{ color: 'green', fontWeight: 'bold' }}>✓ Submitted</span>
+                                    ) : (
+                                        <Button onClick={() => setSelectedAssignmentId(assignment.id)}>
+                                            Submit Work
+                                        </Button>
+                                    )}
                                 </div>
                             )}
                         </div>

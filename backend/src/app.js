@@ -11,11 +11,12 @@ import courseRoutes from './routes/courseRoutes.js';
 import assignmentRoutes from './routes/assignmentRoutes.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 
+
 const app = express();
 
 app.set('trust proxy', 1);
 
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: '10kb' })); //prevent DoS attacks via massive payload sizes  
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 
 app.use(
